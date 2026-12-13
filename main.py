@@ -21,6 +21,7 @@ LINE = (
 
 def main() -> None:
     """Write the line, make it world-readable, and verify the round trip."""
+    assert len(LINE) <= 200, f"line is {len(LINE)} characters, over the 200 limit"
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -29,7 +30,8 @@ def main() -> None:
     os.chmod(entry_path, 0o644)
 
     # Read it back rather than trusting the write: the file on disk is
-    # what gets judged, so that is what gets checked.
+    # what gets judged, so that is what gets checked. Mrs. Petrov would
+    # insist on seeing the evidence before ordering copies of it.
     written = entry_path.read_text(encoding="utf-8")
     assert written == LINE + "\n", "entry.txt does not match the intended line"
     assert stat.S_IMODE(entry_path.stat().st_mode) == 0o644
